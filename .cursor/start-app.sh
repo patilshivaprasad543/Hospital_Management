@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd /workspace
 
-if curl -sf http://localhost:8080/ >/dev/null 2>&1; then
+if curl --connect-timeout 2 --max-time 5 -sf http://localhost:8080/ >/dev/null 2>&1; then
   echo "SmartCare 360 already running on port 8080"
   exit 0
 fi
@@ -16,7 +16,7 @@ if ! tmux -f "$TMUX_CONF" has-session -t "=$SESSION_NAME" 2>/dev/null; then
 fi
 
 for _ in $(seq 1 90); do
-  if curl -sf http://localhost:8080/ >/dev/null 2>&1; then
+  if curl --connect-timeout 2 --max-time 5 -sf http://localhost:8080/ >/dev/null 2>&1; then
     echo "SmartCare 360 ready on port 8080"
     exit 0
   fi
